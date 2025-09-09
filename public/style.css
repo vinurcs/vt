@@ -1,0 +1,38 @@
+body {
+    background-color: #000;
+    color: red;
+    font-family: 'Courier New', Courier, monospace;
+    overflow: hidden;
+    margin: 0;
+    height: 100vh;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    position: relative;
+}
+
+.center-monkey {
+    max-width: 400px;
+    z-index: 10;
+}
+
+.flying-word {
+    position: absolute;
+    font-size: 24px;
+    font-weight: bold;
+    user-select: none;
+    animation: fly 20s linear infinite;
+}
+
+@keyframes fly {
+    from {
+        transform: translateY(110vh) translateX(var(--start-x)) rotate(0deg);
+    }
+    to {
+        transform: translateY(-10vh) translateX(var(--end-x)) rotate(720deg);
+    }
+}

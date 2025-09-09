@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Visitor Data</title>
+    <style>
+        body { font-family: sans-serif; background-color: #f4f4f4; color: #333; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 12px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #333; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        td { word-break: break-all; }
+    </style>
+</head>
+<body>
+    <h1>Visitor Log</h1>
+    <table id="visitor-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Timestamp</th>
+                <th>IP Address</th>
+                <th>User Agent</th>
+                <th>Language</th>
+                <th>Timezone</th>
+                <th>Screen</th>
+                <th>GPU</th>
+            </tr>
+        </thead>
+        <tbody>
+            </tbody>
+    </table>
+
+    <script>
+        async function fetchVisitorData() {
+            const response = await fetch('/data');
+            const data = await response.json();
+            const tbody = document.querySelector('#visitor-table tbody');
+            tbody.innerHTML = ''; // Очищуємо таблицю
+
+            data.forEach(visitor => {
+                const row = `
+                    <tr>
+                        <td>${visitor.id}</td>
+                        <td>${new Date(visitor.timestamp).toLocaleString()}</td>
+                        <td>${visitor.ip}</td>
+                        <td>${visitor.userAgent}</td>
+                        <td>${visitor.language}</td>
+                        <td>${visitor.timezone}</td>
+                        <td>${visitor.screenResolution}</td>
+                        <td>${visitor.gpu}</td>
+                    </tr>
+                `;
+                tbody.innerHTML += row;
+            });
+        }
+
+        fetchVisitorData();
+        // Оновлювати дані кожні 10 секунд
+        setInterval(fetchVisitorData, 10000);
+    </script>
+</body>
+</html>
